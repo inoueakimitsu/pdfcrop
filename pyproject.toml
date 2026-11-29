@@ -10,10 +10,10 @@ dependencies = [
     "tkinterdnd2>=0.3.0",
     # Pillow must be last to ensure it overrides any fake 'pil' package
     # Avoid 10.4.0 due to missing ImageDraw in Windows wheel (cp311)
-    "pillow>=11.2.1",
+    "pillow>=13.0.0",
     "pyside6>=6.9.0",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 readme = "README.md"
 license = { text = "AGPL-3.0" }
 
@@ -22,7 +22,7 @@ Homepage = "https://github.com/inoueakimitsu/pdfcrop"
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.3.5",
+    "pytest>=9.0.3",
     "pyinstaller>=6.0.0",
 ]
 
@@ -32,7 +32,7 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
@@ -59,7 +59,7 @@ packages = ["src"]
 path = "src/version.py"
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
