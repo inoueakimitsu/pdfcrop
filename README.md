@@ -28,7 +28,7 @@ PDFCrop is a PDF viewer designed for learning purposes. It provides functionalit
 
 ### Manual Installation (for developers)
 
-1. Install Python 3.10 or later
+1. Install Python 3.11 or later
 2. Install dependencies:
 
    ```bash
