@@ -26,19 +26,49 @@ PDFCrop is a PDF viewer designed for learning purposes. It provides functionalit
 2. Run the installer and follow the setup wizard
 3. Launch PDFCrop from the Start menu
 
-### Manual Installation (for developers)
+### Manual Installation (from source)
 
-1. Install Python 3.11 or later
-2. Install dependencies:
+Install Python 3.11 or later and Git. Python 3.11 is recommended: it is the version used by the release workflow and specified in `.python-version`.
 
-   ```bash
-   pip install PyMuPDF Pillow PySide6
-   ```
-3. Clone this repository and run the application with Python:
+Install the same version of [uv](https://docs.astral.sh/uv/) used in the release workflow, then clone the repository:
 
-   ```bash
-   python main.py path/to/file.pdf
-   ```
+```bash
+python -m pip install uv==0.13.10
+git clone https://github.com/inoueakimitsu/pdfcrop.git
+cd pdfcrop
+```
+
+Run the following commands from the repository root. uv creates a local `.venv` and installs the dependency versions recorded in `uv.lock`, including PyMuPDF, Pillow, PySide6, tkinterdnd2 and their transitive dependencies. The `--frozen` flag prevents uv from updating the lockfile.
+
+#### Normal use
+
+Install only the runtime dependencies and launch PDFCrop:
+
+```bash
+uv sync --frozen --no-dev
+uv run --frozen --no-dev python main.py
+```
+
+To open a specific PDF directly:
+
+```bash
+uv run --frozen --no-dev python main.py "path/to/file.pdf"
+```
+
+#### Development and testing
+
+Install the runtime dependencies and the `dev` extra (pytest and PyInstaller), using the same lockfile as the release workflow, then run the tests:
+
+```bash
+uv sync --frozen --extra dev
+uv run --frozen --extra dev pytest
+```
+
+Keep `--extra dev` when using `uv run` for development tools so the extra remains available. To run PDFCrop in the development environment:
+
+```bash
+uv run --frozen --extra dev python main.py
+```
 
 ## Usage
 
